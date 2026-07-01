@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  本仓库采用 OpenSpec 的 Spec-Driven 工作流，遵循"契约先行（Contract-First）"：
+  - 任何对外可观测行为的新增/修改（接口、事件、数据结构、权限、错误码、SLA）必须先更新 specs 或在 change 中提供 spec delta，经评审达成一致后再实现代码。
+  - specs/ 是"当前已上线的事实真相"，changes/ 是"计划中的变更提案与差分规范"。
+  - 所有规范必须可校验、可审阅、可追踪；禁止将关键需求仅留在聊天记录里。
+  - 变更分级策略见 AGENTS.md，不是所有变更都需要四件套；小改动用轻量流程，避免过度工程化。
+
+  接口规范（默认约定）：
+  - 协议：HTTP + JSON
+  - 字段命名：lowerCamelCase
+  - 时间：ISO 8601（含时区），例如 2026-05-06T12:34:56Z
+  - 错误：统一错误结构（见 specs/api-contract/spec.md）
+  - 分页：优先 cursor-based（见 specs/api-contract/spec.md）
+
+rules:
+  proposal:
+    - 用 1-2 句话明确 Why（问题/机会），并列出 What Changes（含 BREAKING 标记）。
+    - Impact 必须覆盖：受影响 specs（capability 列表）与潜在兼容性风险。
+    - 变更命名必须使用 kebab-case，且以动词开头（add-/update-/remove-/refactor-）。
+  specs:
+    - 每个 ### Requirement 必须包含至少一个 #### Scenario。
+    - 场景步骤必须使用 - **GIVEN**/**WHEN**/**THEN**/**AND** 的项目符号格式。
+    - 需求使用 SHALL/MUST（或中文等价的强制性措辞），避免"可能/建议"类弱约束。
+    - 若为对外接口变更，必须符合 specs/api-contract/spec.md 的约束。
+  design:
+    - 明确关键决策、权衡与替代方案，并说明选择理由。
+    - 涉及跨模块交互时，补充数据流/时序说明（文字即可）。
+  tasks:
+    - 任务必须可执行、可验收，且与 specs/design 中的条目可追溯。
+    - 任务列表使用分级编号（1.1、1.2…），每项给出可验证产物（代码/测试/迁移脚本等）。
